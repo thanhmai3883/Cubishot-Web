@@ -15,8 +15,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           file=Cubishot-Setup-0.5.15.exe
-          gh api "repos/$GITHUB_REPOSITORY/git/blobs/0ce48cba2b3836448c006dbcd981bc0075d43cca" -H "Accept: application/vnd.github.raw+json" > "$file"
-          echo "422f0595f164f0c673d0d2857123b65c0aa3bb1e7c808afbc1ae6f23a2bd2a9d  $file" | sha256sum --check
+          gh api "repos/$GITHUB_REPOSITORY/git/blobs/2c9d4bd59a76aa88fddf2a52cc43421faa27408a" -H "Accept: application/vnd.github.raw+json" > "$file"
+          echo "da7a39a583a003f0c5b2d59d4037c96621a7cab7e1877fc170d35a77f30e57a8  $file" | sha256sum --check
       - name: Test Windows loader, hidden window, scaling and GDI+
         shell: pwsh
         run: |
