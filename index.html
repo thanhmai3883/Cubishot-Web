@@ -1,10 +1,10 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Screenshots for Windows · Cubishot</title><meta name="description" content="Capture, annotate and save screenshots on Windows. Connect Google Drive only when you want to share."><link rel="icon" href="cubishot.png"><link rel="stylesheet" href="cubishot.css"></head>
 <body><header><a class="brand" href="index.html"><img src="cubishot.png" alt="">Cubishot</a><nav><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="index.html#contact">Contact</a></nav></header>
-<main><section class="hero"><div><small>Windows 11 &nbsp; / &nbsp; x64</small>
+<main><section class="hero"><div><small>Windows &nbsp; / &nbsp; x64</small>
 <h1>Capture it.<br><em>Point it out.</em></h1><p>Press Print Screen, drag over a detail and mark it with an arrow or a number. Save the image on your PC or share a link through Google Drive.</p>
-<a class="cta" href="downloads/Cubishot-Setup-0.5.14.exe" download="Cubishot-Setup-0.5.14.exe"><svg aria-hidden="true" width="19" height="19" style="vertical-align:-4px;margin-right:8px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg><span>Download Cubishot for Windows</span></a>
-<p class="hint">Windows x64 · v0.5.14 · 8.2 MB<br>Unsigned test build · English &amp; Vietnamese · <a href="downloads/Cubishot-Setup-0.5.14.exe.sha256">SHA-256</a></p></div>
+<a class="cta" href="downloads/Cubishot-Setup-0.5.15.exe" download="Cubishot-Setup-0.5.15.exe"><svg aria-hidden="true" width="19" height="19" style="vertical-align:-4px;margin-right:8px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg><span>Download Cubishot for Windows</span></a>
+<p class="hint">Windows x64 · v0.5.15 · 8.2 MB<br>Unsigned test build · English &amp; Vietnamese · <a href="downloads/Cubishot-Setup-0.5.15.exe.sha256">SHA-256</a></p></div>
 <div class="demo" role="img" aria-label="Example of a screenshot with a red arrow pointing to a mountain summit"><div class="frame"><span class="dim">480 × 300 px</span>
 <svg viewBox="0 0 480 300" xmlns="http://www.w3.org/2000/svg">
 <defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#78cff1"/><stop offset=".7" stop-color="#fff4da"/></linearGradient><linearGradient id="lake" x2="0" y2="1"><stop stop-color="#4ab6c2"/><stop offset="1" stop-color="#096575"/></linearGradient></defs>
@@ -27,5 +27,17 @@
 <label>Topic<select name="topic"><option>Bug report</option><option>Feature request</option><option>General question</option><option>Privacy request</option></select></label>
 <label class="wide">Message<textarea required name="message" maxlength="4000" rows="5" placeholder="What would you like us to know?"></textarea></label>
 <p class="wide hint">FormSubmit forwards your message to the developer. Please leave out passwords and private links. <a href="privacy.html#support">Privacy details</a></p>
-<button type="submit" class="cta">Send message &nbsp; ↗</button></form></section></main>
-<footer><span>© 2026 thanhmai3883</span><a href="mailto:thanhmai3883@gmail.com">thanhmai3883@gmail.com</a><nav><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></nav></footer></body></html>
+<div class="wide actions"><button type="submit" class="cta">Send message &nbsp; ↗</button><button type="button" id="draft" hidden>Open in email app</button></div>
+<p class="wide hint">If delivery fails, use your email app to send the same message directly.</p></form></section></main>
+<footer><span>© 2026 thanhmai3883</span><a href="mailto:thanhmai3883@gmail.com">thanhmai3883@gmail.com</a><nav><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></nav></footer><script>
+const draft=document.getElementById('draft');
+draft.hidden=false;
+draft.addEventListener('click',()=>{
+  const form=draft.form;
+  if(!form.reportValidity())return;
+  const data=new FormData(form);
+  const subject='Cubishot · '+data.get('topic');
+  const body=data.get('message')+'\r\n\r\nReply to '+data.get('email');
+  location.href='mailto:thanhmai3883@gmail.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
+});
+</script></body></html>

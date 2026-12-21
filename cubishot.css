@@ -12,3 +12,5 @@
 #contact button{font-family:inherit;font-size:16px;cursor:pointer;border:none;justify-self:start;margin:0;grid-column:1/-1}
 @media(max-width:820px){#contact{grid-template-columns:1fr;gap:24px}}
 @media(max-width:560px){#contact form{grid-template-columns:1fr}#contact button{width:100%}}
+
+.actions{display:flex;gap:16px;align-items:center;flex-wrap:wrap}#contact #draft{background:transparent;color:#006e70;text-decoration:underline;text-underline-offset:4px;padding:8px 0;font-weight:600}

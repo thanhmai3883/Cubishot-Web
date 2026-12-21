@@ -1,0 +1,22 @@
+name: Publish Cubishot 0.5.15
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/publish-0515.yml']
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Verify the installer and publish a GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          file=Cubishot-Setup-0.5.15.exe
+          gh api "repos/$GITHUB_REPOSITORY/git/blobs/2c9d4bd59a76aa88fddf2a52cc43421faa27408a" -H "Accept: application/vnd.github.raw+json" > "$file"
+          echo "da7a39a583a003f0c5b2d59d4037c96621a7cab7e1877fc170d35a77f30e57a8  $file" > "$file.sha256"
+          sha256sum --check "$file.sha256"
+          gh release create v0.5.15 "$file" "$file.sha256" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --latest --title "Cubishot 0.5.15 for Windows x64" --notes "Windows x64 · Bản thử chưa ký số. Sửa lỗi thoát khi mở cửa sổ cài đặt, khôi phục biểu tượng và cải thiện nhận dạng tiếng Việt, ký hiệu cùng đường dẫn. Unsigned Windows x64 test build. Fixes a startup crash and improves tray handling and offline Vietnamese OCR. Tested on Windows Server. Windows 10 and 11 desktop testing is pending."
