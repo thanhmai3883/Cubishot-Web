@@ -1,0 +1,73 @@
+name: Check x64 startup 0.5.15
+on:
+  push:
+    paths: ['.github/workflows/check-0515.yml']
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: windows-2022
+    timeout-minutes: 5
+    steps:
+      - name: Get and verify test installer
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          file=Cubishot-Setup-0.5.15.exe
+          gh api "repos/$GITHUB_REPOSITORY/git/blobs/0ce48cba2b3836448c006dbcd981bc0075d43cca" -H "Accept: application/vnd.github.raw+json" > "$file"
+          echo "422f0595f164f0c673d0d2857123b65c0aa3bb1e7c808afbc1ae6f23a2bd2a9d  $file" | sha256sum --check
+      - name: Test Windows loader, hidden window, scaling and GDI+
+        shell: pwsh
+        run: |
+          [Environment]::OSVersion.VersionString
+          $p = Start-Process -FilePath .\Cubishot-Setup-0.5.15.exe -ArgumentList '--self-test' -PassThru
+          if (!$p.WaitForExit(20000)) {
+            $p.Kill()
+            throw 'Self-test timed out'
+          }
+          if ($p.ExitCode -ne 0) { throw "Self-test exit code $($p.ExitCode)" }
+          Write-Output 'Windows smoke test passed'
+
+      - name: Open installed settings and check a second launch
+        shell: pwsh
+        run: |
+          $dir = Join-Path $env:LOCALAPPDATA 'Programs\Cubishot'
+          New-Item -ItemType Directory -Force $dir | Out-Null
+          $exe = Join-Path $dir 'Cubishot.exe'
+          Copy-Item .\Cubishot-Setup-0.5.15.exe $exe
+          $p = Start-Process -FilePath $exe -ArgumentList '--open' -PassThru
+          try {
+            for ($i=0; $i -lt 100; $i++) {
+              Start-Sleep -Milliseconds 100
+              $p.Refresh()
+              if ($p.HasExited) { throw "Exited $($p.ExitCode)" }
+              if ($p.MainWindowHandle -ne 0) { break }
+            }
+            if ($p.MainWindowTitle -ne 'Cubishot' -or !$p.Responding) { throw "No settings window" }
+            $next = Start-Process -FilePath $exe -PassThru
+            if (!$next.WaitForExit(8000) -or $next.ExitCode -ne 0) { throw "Second launch failed" }
+            Add-Type @'
+          using System;
+          using System.Runtime.InteropServices;
+          public static class TrayProbe {
+            [DllImport("user32.dll",CharSet=CharSet.Unicode)] public static extern IntPtr FindWindow(string cls,string title);
+            [DllImport("user32.dll")] public static extern bool PostMessage(IntPtr h,uint m,IntPtr w,IntPtr l);
+            [DllImport("user32.dll")] public static extern bool ShowWindow(IntPtr h,int cmd);
+          }
+          '@
+            $h = [TrayProbe]::FindWindow('Cubishot','Cubishot')
+            if ($h -eq 0) { throw 'Missing tray window' }
+            [void][TrayProbe]::ShowWindow($p.MainWindowHandle,6)
+            if (![TrayProbe]::PostMessage($h,0x8001,1,514)) { throw 'Tray click failed' }
+            Start-Sleep -Milliseconds 800
+            if (![TrayProbe]::PostMessage($p.MainWindowHandle,16,0,0)) { throw 'Settings close failed' }
+            Start-Sleep -Milliseconds 400
+            [void][TrayProbe]::PostMessage($h,0x8001,1,514)
+            Start-Sleep -Milliseconds 800
+            [void][TrayProbe]::PostMessage($h,256,27,0)
+            [void][TrayProbe]::PostMessage($h,0x8012,0,0)
+            Start-Sleep -Seconds 8
+            $p.Refresh()
+            if ($p.HasExited -or !$p.Responding) { throw "Application stopped" }
+          } finally { if (!$p.HasExited) { $p.Kill() } }
