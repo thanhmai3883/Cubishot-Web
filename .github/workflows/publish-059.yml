@@ -1,0 +1,24 @@
+name: Publish Cubishot 0.5.9
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/publish-059.yml']
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Verify the installer and publish a GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          file=Cubishot-Setup-0.5.9.exe
+          gh api "repos/$GITHUB_REPOSITORY/git/blobs/4874a9ae4ee407b6d1b984279b099939017f85b7" -H "Accept: application/vnd.github.raw+json" > "$file"
+          echo "69c90b41ce283fa33c905956ce3dd1e30f2862ff5031e74652260e3ccbe585e4  $file" > "$file.sha256"
+          sha256sum --check "$file.sha256"
+          gh release create v0.5.9 "$file" "$file.sha256" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --latest --title "Cubishot 0.5.9 for Windows x64" --notes "Bản thử nghiệm Windows x64 chưa ký số. Tải Cubishot-Setup-0.5.9.exe để cài hoặc cập nhật. Bản này kiểm tra cập nhật từ kho Cubishot-Web. Chọn Tiếng Việt trong cài đặt để dùng OCR tiếng Việt.
+
+          Unsigned Windows x64 test build. Install this version manually to switch update checks to the public repository. Google Drive sharing is optional. Anyone with a shared link can view the uploaded image."
