@@ -1,0 +1,22 @@
+name: Publish Cubishot 0.5.14
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/publish-0514.yml']
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Verify the installer and publish a GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          file=Cubishot-Setup-0.5.14.exe
+          gh api "repos/$GITHUB_REPOSITORY/git/blobs/40dcc397870e749a82f1348d84612cc615a4e8af" -H "Accept: application/vnd.github.raw+json" > "$file"
+          echo "2742550895f90658a20f5ff3b248341c98445f0ed34d5ccf86fa06cd0cc9bf36  $file" > "$file.sha256"
+          sha256sum --check "$file.sha256"
+          gh release create v0.5.14 "$file" "$file.sha256" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --latest --title "Cubishot 0.5.14 for Windows x64" --notes "Bản thử Windows x64 chưa ký số. Cải thiện OCR tiếng Việt ngoại tuyến cho dấu đầu dòng, mũi tên, tiền tệ, toán tử, phím tắt và đường dẫn. Vẫn có thể sai dấu và khoảng trắng. Unsigned Windows x64 test build with improved offline Vietnamese OCR and symbol recognition. Not yet tested on Windows."
