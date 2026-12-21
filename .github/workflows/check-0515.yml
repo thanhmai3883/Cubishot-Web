@@ -6,7 +6,11 @@ permissions:
   contents: read
 jobs:
   check:
-    runs-on: windows-2022
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-2022, windows-2025]
+    runs-on: ${{ matrix.os }}
     timeout-minutes: 5
     steps:
       - name: Get and verify test installer
@@ -45,8 +49,15 @@ jobs:
               if ($p.MainWindowHandle -ne 0) { break }
             }
             if ($p.MainWindowTitle -ne 'Cubishot' -or !$p.Responding) { throw "No settings window" }
+            if (!$p.CloseMainWindow()) { throw "Cannot close settings" }
+            Start-Sleep -Milliseconds 800
+            $p.Refresh()
+            if ($p.HasExited) { throw "Background process exited" }
             $next = Start-Process -FilePath $exe -PassThru
             if (!$next.WaitForExit(8000) -or $next.ExitCode -ne 0) { throw "Second launch failed" }
+            Start-Sleep -Milliseconds 800
+            $p.Refresh()
+            if ($p.MainWindowTitle -ne 'Cubishot') { throw "Failed to reopen from tray" }
             Add-Type @'
           using System;
           using System.Runtime.InteropServices;
@@ -69,7 +80,7 @@ jobs:
             [void][TrayProbe]::PostMessage($h,0x8012,0,0)
             Start-Sleep -Seconds 8
             $p.Refresh()
-            if ($p.HasExited -or !$p.Responding) { throw "Application stopped" }
+            if ($p.HasExited -or !$p.Responding -or $p.MainWindowTitle -ne 'Cubishot') { throw "Application stopped" }
           } catch {
             Start-Sleep -Seconds 5
             Get-WinEvent -FilterHashtable @{LogName='Application';Id=1000;StartTime=(Get-Date).AddMinutes(-3)} -ErrorAction SilentlyContinue | Where-Object Message -Match 'Cubishot.exe' | ForEach-Object { $_.Message }
