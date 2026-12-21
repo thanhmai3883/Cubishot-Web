@@ -70,4 +70,8 @@ jobs:
             Start-Sleep -Seconds 8
             $p.Refresh()
             if ($p.HasExited -or !$p.Responding) { throw "Application stopped" }
+          } catch {
+            Start-Sleep -Seconds 5
+            Get-WinEvent -FilterHashtable @{LogName='Application';Id=1000;StartTime=(Get-Date).AddMinutes(-3)} -ErrorAction SilentlyContinue | Where-Object Message -Match 'Cubishot.exe' | ForEach-Object { $_.Message }
+            throw
           } finally { if (!$p.HasExited) { $p.Kill() } }
