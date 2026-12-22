@@ -1,9 +1,9 @@
 # Cubishot for Windows
 
-[Download Cubishot 0.5.9 for Windows x64](https://thanhmai3883.github.io/Cubishot-Web/downloads/Cubishot-Setup-0.5.9.exe) · [Website](https://thanhmai3883.github.io/Cubishot-Web/)
+[Download Cubishot 0.6.3 Local for Windows x64](downloads/Cubishot-Setup-0.6.3-Local.exe) · [Website](https://thanhmai3883.github.io/Cubishot-Web/) · [SHA-256](downloads/Cubishot-Setup-0.6.3-Local.exe.sha256)
 
-Unsigned test build. Capture, annotate and save locally without a Google account. Optional Google Drive uploads create links that anyone with the link can view.
+Unsigned test build for capture, annotation, offline OCR and local saving. Google Drive sign-in and sharing require a separately configured build. Keep your current installation if you rely on Drive.
 
-**Bản thử nghiệm chưa ký số.** Chọn Tiếng Việt trong Settings → General để sử dụng OCR tiếng Việt. Bản 0.5.8 trở về trước cần cài bản này thủ công để nhận thông báo cập nhật sau này.
+**Bản thử nghiệm chưa ký số.** Dùng Print Screen để chụp, Ctrl+S để lưu trên máy. Bản Local không kèm cấu hình đăng nhập Google Drive. Nếu đang dùng Drive, hãy giữ bản đang dùng.
 
-SHA-256 `69c90b41ce283fa33c905956ce3dd1e30f2862ff5031e74652260e3ccbe585e4`
+[Previous installer · 0.5.15](downloads/Cubishot-Setup-0.5.15.exe)
