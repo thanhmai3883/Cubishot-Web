@@ -1,9 +1,9 @@
-# Cubishot for Windows
+# Cubishot 0.6.6 for Windows x64
 
-[Download Cubishot 0.6.3 Local for Windows x64](downloads/Cubishot-Setup-0.6.3-Local.exe) · [Website](https://thanhmai3883.github.io/Cubishot-Web/) · [SHA-256](downloads/Cubishot-Setup-0.6.3-Local.exe.sha256)
+[Download the installer](https://github.com/thanhmai3883/Cubishot-Web/releases/download/v0.6.6/Cubishot-Setup-0.6.6.exe) · [SHA-256](https://github.com/thanhmai3883/Cubishot-Web/releases/download/v0.6.6/Cubishot-Setup-0.6.6.exe.sha256) · [Release notes](https://github.com/thanhmai3883/Cubishot-Web/releases/tag/v0.6.6) · [Website](https://thanhmai3883.github.io/Cubishot-Web/)
 
-Unsigned test build for capture, annotation, offline OCR and local saving. Google Drive sign-in and sharing require a separately configured build. Keep your current installation if you rely on Drive.
+Press **Print Screen** to select an area. Add annotations, copy text with OCR, or save the screenshot locally with **Ctrl+S**. Google Drive is optional. Sign in through your browser to upload with **Ctrl+D**. Anyone with a public sharing link can view the image.
 
-**Bản thử nghiệm chưa ký số.** Dùng Print Screen để chụp, Ctrl+S để lưu trên máy. Bản Local không kèm cấu hình đăng nhập Google Drive. Nếu đang dùng Drive, hãy giữ bản đang dùng.
+Bấm **Print Screen** để chọn vùng chụp, **Ctrl+S** để lưu trên máy hoặc **Ctrl+D** để tải lên Google Drive. Người có đường liên kết công khai có thể xem ảnh. Bộ cài chưa ký số.
 
-[Previous installer · 0.5.15](downloads/Cubishot-Setup-0.5.15.exe)
+SHA-256 `fa6235544e1b816b9deab401fd3f979b51901024bb0a2f97ab0c0e82a6d804aa`
