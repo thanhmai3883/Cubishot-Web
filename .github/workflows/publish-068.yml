@@ -1,0 +1,34 @@
+name: Publish Cubishot 0.6.8
+on:
+  push:
+    branches: ['release/cubishot-0.6.8']
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.repository == 'thanhmai3883/Cubishot-Web'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Verify Windows production artifacts
+        run: |
+          unzip -j cubishot-0.6.8.zip Cubishot-Setup-0.6.8.exe Cubishot-Setup-0.6.8.exe.sha256
+          echo 'fbfe3d8a9b92cbf7721949b3b8ae0b70b7ac71fb0fbbab0c342b1387cd841a5e  Cubishot-Setup-0.6.8.exe' | cmp - Cubishot-Setup-0.6.8.exe.sha256
+          sha256sum -c Cubishot-Setup-0.6.8.exe.sha256
+      - name: Publish verified installer and checksum
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create v0.6.8 Cubishot-Setup-0.6.8.exe Cubishot-Setup-0.6.8.exe.sha256 --target bb0c41763817d5043680b5ee189def0c0c2caf2d --title 'Cubishot 0.6.8 · Windows x64' --notes-file RELEASE-0.6.8.md --latest
+      - name: Verify public downloads
+        run: |
+          mkdir verify && cd verify
+          for file in Cubishot-Setup-0.6.8.exe Cubishot-Setup-0.6.8.exe.sha256; do
+            curl -fsSL --retry 5 --retry-all-errors "https://github.com/thanhmai3883/Cubishot-Web/releases/download/v0.6.8/$file" -o "$file"
+            cmp "$file" "../$file"
+          done
+          sha256sum -c Cubishot-Setup-0.6.8.exe.sha256
+          curl -fsSL --retry 3 https://api.github.com/repos/thanhmai3883/Cubishot-Web/releases/latest | jq -r '.tag_name, (.assets[] | [.name,.size,.digest] | @tsv)'
