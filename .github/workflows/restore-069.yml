@@ -1,31 +1,24 @@
-name: Restore Cubishot 0.6.9 as latest
+name: Check public Cubishot download
 on:
   push:
     branches: [maintenance/restore-release-069]
 permissions:
-  contents: write
+  contents: read
 jobs:
-  restore:
+  check:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
-    env:
-      GH_TOKEN: ${{ github.token }}
-      GH_REPO: ${{ github.repository }}
+    timeout-minutes: 4
     steps:
-      - name: Verify original 0.6.9 installer and make release latest
-        shell: bash
+      - name: Check GitHub Pages and the public latest-release redirect
         run: |
-          set -euo pipefail
-          current=$(gh api "repos/$GH_REPO/releases/latest" --jq .tag_name)
-          echo "$current"
-          [[ "$current" == v0.6.10 || "$current" == v0.6.9 ]]
-          gh release download v0.6.9 -p Cubishot-Setup-0.6.9.exe
-          echo 'd08130d098a8ba2e94e9ff1dd41aa020afec6ee39499cd39bc2cbddb1d4980e2  Cubishot-Setup-0.6.9.exe' | sha256sum -c -
-          if [[ "$current" == v0.6.10 ]]; then gh release edit v0.6.9 --latest; fi
+          set -eu
           for i in 1 2 3 4; do
-            latest=$(gh api "repos/$GH_REPO/releases/latest" --jq .tag_name)
-            echo "Latest release: $latest"
-            if [[ "$latest" == v0.6.9 ]]; then exit 0; fi
-            sleep 5
+            curl -fsSL https://thanhmai3883.github.io/Cubishot-Web/ -o page.html
+            if grep -q 'download/v0.6.9/Cubishot-Setup-0.6.9.exe"' page.html; then break; fi
+            sleep 10
           done
-          exit 1
+          grep -q 'download/v0.6.9/Cubishot-Setup-0.6.9.exe"' page.html
+          curl -fsSL https://raw.githubusercontent.com/thanhmai3883/Cubishot-Web/main/latest.json | jq -e '.tag_name=="v0.6.9"'
+          url=$(curl -fsSL -o /dev/null -w '%{url_effective}' https://github.com/thanhmai3883/Cubishot-Web/releases/latest)
+          echo "$url"
+          test "$url" = 'https://github.com/thanhmai3883/Cubishot-Web/releases/tag/v0.6.9'
