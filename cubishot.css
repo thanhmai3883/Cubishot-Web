@@ -140,3 +140,18 @@
  .home .highlights>div{padding:18px}
 }
 @media(prefers-reduced-motion:reduce){.home *,.home *::before,.home *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* A finite, user-started illustrative walkthrough. */
+.home .demo-annotation > *{transition:opacity .2s ease}
+.home #capture-demo[data-step="1"] .demo-annotation > :nth-child(n+2),
+.home #capture-demo[data-step="2"] .demo-annotation > :nth-child(3){opacity:0}
+.home .demo-switch{flex-wrap:wrap}
+.home .demo-switch .play-demo{min-width:106px;padding:0 10px;white-space:nowrap;background:#006e70;color:#fff}
+.home .demo-switch .play-demo:hover,.home .demo-switch .play-demo[aria-pressed=true]{background:#005556;color:#fff}
+.home .demo-switch .play-icon{font-size:12px;padding-right:2px}
+@media(max-width:520px){
+ .home .demo-bottom{align-items:flex-start}
+ .home .demo-switch{width:100%;justify-content:stretch}
+ .home .demo-switch button{flex:1;min-width:0}
+ .home .demo-switch .play-demo{min-width:99px;flex:1.2}
+}
