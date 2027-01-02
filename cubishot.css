@@ -155,3 +155,5 @@
  .home .demo-switch button{flex:1;min-width:0}
  .home .demo-switch .play-demo{min-width:99px;flex:1.2}
 }
+
+.home .demo-switch button.play-demo:not([aria-pressed=true]):hover{background:#005556;color:#fff}
